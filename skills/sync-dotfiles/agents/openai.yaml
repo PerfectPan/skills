@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sync Dotfiles"
+  short_description: "Sync chezmoi configs and skills"
+  default_prompt: "Use $sync-dotfiles to audit local dotfiles changes and prepare a Git PR."

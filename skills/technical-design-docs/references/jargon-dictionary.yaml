@@ -1,0 +1,1841 @@
+# Chinese technical terminology. See writing-prompt.md for scan rules.
+
+# Terms to replace
+
+- source: "契约"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "接口定义"
+      context: "指请求、响应、字段等接口内容时"
+    - target: "调用约定"
+      context: "指调用双方的交互要求时"
+    - target: "约束"
+      context: "指规则约束时"
+  false_positives: ["契约测试"]
+  examples:
+    - before: "契约列出了请求字段和响应格式"
+      after: "接口定义列出了请求字段和响应格式"
+    - before: "双方遵守这个契约"
+      after: "双方遵守这个调用约定"
+  note: "按语境区分接口定义、调用约定与约束，保留标准术语「契约测试」"
+
+- source: "收口"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "汇总"
+      context: "指信息汇总时"
+    - target: "收敛"
+      context: "指范围收敛时"
+    - target: "统一处理"
+      context: "指统一出口时"
+  false_positives: []
+  examples:
+    - before: "由策略服务收口"
+      after: "由策略服务统一处理"
+  note: "互联网黑话，含义模糊"
+
+- source: "透传"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "原样传递"
+      context: "指数据不做修改直接传递时"
+    - target: "直接转发"
+      context: "指请求/消息转发时"
+  false_positives: []
+  examples:
+    - before: "网关透传请求头"
+      after: "网关原样传递请求头"
+  note: "pass-through 的直译，用「原样传递」更直白"
+
+- source: "口径"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "定义"
+      context: "指指标/数据定义时"
+    - target: "标准"
+      context: "指统计标准时"
+    - target: "说法"
+      context: "指对外表述时"
+  false_positives: []
+  examples:
+    - before: "统一数据口径"
+      after: "统一数据定义"
+  note: "含义模糊，必须说清是「定义」「标准」还是「说法」"
+
+- source: "拉齐"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "同步"
+      context: "指信息同步时"
+    - target: "对齐"
+      context: "指目标/理解一致时（但「对齐」本身也是黑话，优先用「一致」）"
+    - target: "一致"
+      context: "指使多方一致时"
+  false_positives: []
+  examples:
+    - before: "拉齐各方认知"
+      after: "同步各方信息"
+  note: "互联网黑话，用「同步」或「一致」"
+
+- source: "踩坑"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "遇到问题"
+      context: "指遇到已知问题时"
+    - target: "触发异常"
+      context: "指触发错误/异常时"
+  false_positives: []
+  examples:
+    - before: "这里容易踩坑"
+      after: "这里容易触发异常"
+  note: "口语化表达，技术文档用「遇到问题」或「触发异常」"
+
+- source: "坐实"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "确认"
+      context: "指确认事实时"
+    - target: "证实"
+      context: "指证实结论时"
+  false_positives: []
+  examples:
+    - before: "坐实这个结论"
+      after: "确认这个结论"
+  note: "口语化表达，用「确认」或「证实」"
+
+- source: "墙钟"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "实际耗时"
+      context: "指时间长度时（wall-clock time）"
+    - target: "端到端延迟"
+      context: "指链路延迟时"
+    - target: "经过时间"
+      context: "指从开始到结束的时间时"
+  false_positives: []
+  examples:
+    - before: "按墙钟算 2 小时"
+      after: "按实际耗时算 2 小时"
+    - before: "墙钟延迟 500ms"
+      after: "端到端延迟 500ms"
+  note: "wall-clock time 的直译，指实际经过的时间，区别于 CPU 时间"
+
+- source: "夹具"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "测试夹具"
+      context: "指测试用的固定装置时（fixture 的标准译法，可保留）"
+    - target: "固定装置"
+      context: "指物理固定装置时"
+  false_positives: ["测试夹具"]
+  examples:
+    - before: "用夹具固定被测对象"
+      after: "用测试夹具固定被测对象"
+  note: "fixture 的直译，在测试领域「测试夹具」是标准术语可保留；其他语境用「固定装置」"
+
+- source: "腿"
+  category: "明确禁用"
+  action: "context_dependent"
+  replacements:
+    - target: "分支"
+      context: "指代码/流程分支时"
+    - target: "路径"
+      context: "指执行路径时"
+    - target: "条"
+      context: "指链路/路径的量词时（如「两条腿」→「两条路径」）"
+  false_positives: []
+  examples:
+    - before: "走另一条腿"
+      after: "走另一条路径"
+  note: "比喻用法，必须根据语境替换"
+
+- source: "脱楼"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "回复发到群顶层"
+      context: "指机器人未在原话题内回复、直接发到群主聊天区时"
+    - target: "脱离原话题回复"
+      context: "指未落在原话题内回复时"
+    - target: "未在原话题内回复"
+      context: "指描述故障现象时"
+  false_positives: []
+  examples:
+    - before: "2 起脱楼发顶层"
+      after: "2 起回复发到群顶层（未落在原话题内）"
+  note: "飞书话题群内部黑话，新读者无法望文生义，用「回复发到群顶层」或「未在原话题内回复」"
+
+- source: "锁楼"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "绑定原话题回复"
+      context: "指固定在原话题内投递回复时"
+    - target: "严格绑定原话题 ID"
+      context: "指技术实现方案时"
+  false_positives: []
+  examples:
+    - before: "锁楼投递"
+      after: "绑定原话题回复"
+  note: "飞书话题群内部黑话，用「绑定原话题回复」或「严格绑定原话题 ID」"
+
+- source: "串楼"
+  category: "明确禁用"
+  action: "replace"
+  replacements:
+    - target: "回复发错话题"
+      context: "指把回复发到了别的话题里时"
+    - target: "跨话题错发"
+      context: "指并发投递发到错误话题时"
+  false_positives: []
+  examples:
+    - before: "并发串楼 3 起"
+      after: "并发回复发错话题 3 起"
+  note: "飞书话题群内部黑话，用「回复发错话题」或「跨话题错发」"
+
+- source: "pp"
+  category: "明确禁用"
+  action: "context_dependent"
+  replacements:
+    - target: "个百分点"
+      context: "正文或图表中表示百分点变化时（如 +9.4 个百分点）"
+    - target: "百分点"
+      context: "放在表头统一标注单位时（如 较上周(百分点)）"
+  false_positives: ["app", "applink", "http", "https", "cpp", "support", "apply", "append", "wrapper", "mapping", "skipped", "approved", "snippet"]
+  examples:
+    - before: "解决率较上周 +9.4 pp"
+      after: "解决率较上周 +9.4 个百分点"
+  note: "数据分析缩写（percentage points），面向通用读者不易直读，改写为「个百分点」或提至表头「(百分点)」"
+
+# Business jargon
+
+- source: "闭环"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "循环"
+      context: "指流程循环时"
+    - target: "自驱动"
+      context: "指系统自驱动时"
+    - target: "完整流程"
+      context: "指端到端完整流程时"
+  false_positives: ["反馈闭环"]
+  examples:
+    - before: "形成业务闭环"
+      after: "形成完整业务流程"
+  note: "含义模糊，必须说清是「循环」「自驱动」还是「完整流程」"
+
+- source: "抓手"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "切入点"
+      context: "指工作切入点时"
+    - target: "着力点"
+      context: "指发力点时"
+    - target: "手段"
+      context: "指实现手段时"
+  false_positives: []
+  examples:
+    - before: "找到抓手"
+      after: "找到切入点"
+  note: "互联网黑话，用具体的词替代"
+
+- source: "赋能"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "提供能力"
+      context: "指提供某种能力时"
+    - target: "支持"
+      context: "指支持某方时"
+  false_positives: []
+  examples:
+    - before: "赋能业务方"
+      after: "为业务方提供能力"
+  note: "互联网黑话，用「提供能力」或「支持」"
+
+- source: "倒逼"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "推动"
+      context: "指推动变革时"
+    - target: "促使"
+      context: "指促使某行为时"
+  false_positives: []
+  examples:
+    - before: "倒逼改革"
+      after: "推动改革"
+  note: "互联网黑话，用「推动」或「促使」"
+
+- source: "沉淀"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "积累"
+      context: "指知识/经验积累时"
+    - target: "留存"
+      context: "指数据/资产留存时"
+  false_positives: []
+  examples:
+    - before: "沉淀最佳实践"
+      after: "积累最佳实践"
+  note: "互联网黑话，用「积累」或「留存」"
+
+- source: "打法"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "方案"
+      context: "指解决方案时"
+    - target: "策略"
+      context: "指策略时"
+  false_positives: []
+  examples:
+    - before: "这套打法"
+      after: "这套方案"
+  note: "互联网黑话，用「方案」或「策略」"
+
+- source: "玩法"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "规则"
+      context: "指系统规则时"
+    - target: "机制"
+      context: "指运行机制时"
+    - target: "自定义的规则"
+      context: "指用户可配置的规则时"
+  false_positives: []
+  examples:
+    - before: "支持多种玩法"
+      after: "支持多种自定义的规则"
+  note: "互联网黑话，技术文档用「规则」或「机制」"
+
+- source: "套路"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "模式"
+      context: "指固定模式时"
+    - target: "流程"
+      context: "指固定流程时"
+  false_positives: []
+  examples:
+    - before: "按这个套路来"
+      after: "按这个流程来"
+  note: "口语化表达，用「模式」或「流程」"
+
+- source: "颗粒度"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "粒度"
+      context: "指数据/任务粒度时（granularity 的标准译法）"
+    - target: "精细程度"
+      context: "指细节程度时"
+  false_positives: []
+  examples:
+    - before: "调整颗粒度"
+      after: "调整粒度"
+  note: "granularity 的非标准译法，用「粒度」"
+
+- source: "体感"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "体验"
+      context: "指用户体验时"
+    - target: "感受"
+      context: "指主观感受时"
+  false_positives: []
+  examples:
+    - before: "体感不好"
+      after: "体验不好"
+  note: "互联网黑话，用「体验」或「感受」"
+
+- source: "心智"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "认知"
+      context: "指用户认知时"
+    - target: "理解"
+      context: "指用户理解时"
+  false_positives: []
+  examples:
+    - before: "建立用户心智"
+      after: "建立用户认知"
+  note: "互联网黑话，用「认知」或「理解」"
+
+- source: "对齐"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "一致"
+      context: "指使多方一致时"
+    - target: "同步"
+      context: "指信息同步时"
+  false_positives: ["内存对齐", "字节对齐"]
+  examples:
+    - before: "对齐目标"
+      after: "目标一致"
+  note: "互联网黑话，但「内存对齐」「字节对齐」是标准术语需保留"
+
+- source: "兜底"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "默认"
+      context: "指默认分支/默认行为时"
+    - target: "后备"
+      context: "指后备方案时"
+    - target: "容错"
+      context: "指容错机制时"
+  false_positives: []
+  examples:
+    - before: "落进兜底分支"
+      after: "落进默认分支"
+    - before: "静态属性兜底"
+      after: "静态属性作为后备"
+  note: "互联网黑话，根据语境用「默认」「后备」或「容错」"
+
+- source: "落地"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "实现"
+      context: "指功能实现时"
+    - target: "执行"
+      context: "指方案执行时"
+    - target: "写入"
+      context: "指数据写入/落库时"
+  false_positives: []
+  examples:
+    - before: "落地这个方案"
+      after: "实现这个方案"
+    - before: "落地到数据库"
+      after: "写入数据库"
+  note: "互联网黑话，根据语境用「实现」「执行」或「写入」"
+
+- source: "复盘"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "回顾"
+      context: "指事后回顾时"
+    - target: "总结"
+      context: "指经验总结时"
+  false_positives: []
+  examples:
+    - before: "项目复盘"
+      after: "项目回顾"
+  note: "互联网黑话，用「回顾」或「总结」"
+
+- source: "联动"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "协同"
+      context: "指多方协同时"
+    - target: "配合"
+      context: "指系统配合时"
+  false_positives: []
+  examples:
+    - before: "多系统联动"
+      after: "多系统协同"
+  note: "互联网黑话，用「协同」或「配合」"
+
+- source: "打通"
+  category: "互联网黑话"
+  action: "replace"
+  replacements:
+    - target: "连通"
+      context: "指系统连通时"
+    - target: "贯通"
+      context: "指流程贯通时"
+  false_positives: []
+  examples:
+    - before: "打通数据孤岛"
+      after: "连通数据系统"
+  note: "互联网黑话，用「连通」或「贯通」"
+
+# Metaphorical verbs
+
+- source: "吃"
+  category: "比喻动词"
+  action: "context_dependent"
+  replacements:
+    - target: "消耗"
+      context: "「吃内存/吃 CPU」指资源消耗时"
+    - target: "处理"
+      context: "「吃错误」指处理错误时"
+    - target: "占用"
+      context: "「吃带宽」指占用带宽时"
+  false_positives: []
+  examples:
+    - before: "这个操作很吃内存"
+      after: "这个操作消耗较多内存"
+  note: "比喻用法，根据宾语替换"
+
+- source: "踩"
+  category: "比喻动词"
+  action: "context_dependent"
+  replacements:
+    - target: "触发"
+      context: "「踩坑/踩错误码」指触发问题时"
+    - target: "遇到"
+      context: "指遇到问题时"
+  false_positives: []
+  examples:
+    - before: "踩了这个错误码"
+      after: "触发了这个错误码"
+  note: "比喻用法，用「触发」或「遇到」"
+
+- source: "捞"
+  category: "比喻动词"
+  action: "replace"
+  replacements:
+    - target: "查找"
+      context: "「捞日志」指查找日志时"
+    - target: "提取"
+      context: "指提取数据时"
+  false_positives: []
+  examples:
+    - before: "去捞一下日志"
+      after: "去查找一下日志"
+  note: "比喻用法，用「查找」或「提取」"
+
+- source: "剥"
+  category: "比喻动词"
+  action: "replace"
+  replacements:
+    - target: "移除"
+      context: "指移除某层/某部分时"
+    - target: "去除"
+      context: "指去除包装/装饰时"
+  false_positives: []
+  examples:
+    - before: "剥掉外层包装"
+      after: "移除外层包装"
+  note: "比喻用法，用「移除」或「去除」"
+
+- source: "挪"
+  category: "比喻动词"
+  action: "replace"
+  replacements:
+    - target: "移动"
+      context: "指位置移动时"
+    - target: "修改"
+      context: "指代码/配置修改时"
+  false_positives: []
+  examples:
+    - before: "把这个逻辑挪到后面"
+      after: "把这个逻辑移到后面"
+  note: "口语动词，用「移动」或「修改」"
+
+- source: "逼"
+  category: "比喻动词"
+  action: "replace"
+  replacements:
+    - target: "促使"
+      context: "指促使某行为时"
+    - target: "催生"
+      context: "指催生某结果时"
+  false_positives: []
+  examples:
+    - before: "逼出这个方案"
+      after: "催生这个方案"
+  note: "比喻用法，用「促使」或「催生」"
+
+- source: "挡"
+  category: "比喻动词"
+  action: "replace"
+  replacements:
+    - target: "拦截"
+      context: "指拦截请求/事件时"
+    - target: "阻挡"
+      context: "指阻挡流程时"
+    - target: "校验一次"
+      context: "「挡一道」指加一层校验时"
+  false_positives: []
+  examples:
+    - before: "在网关挡一道"
+      after: "在网关校验一次"
+  note: "比喻用法，根据语境用「拦截」「阻挡」或「校验」"
+
+- source: "扛"
+  category: "比喻动词"
+  action: "replace"
+  replacements:
+    - target: "承担"
+      context: "指承担责任/流量时"
+    - target: "处理"
+      context: "指处理压力时"
+  false_positives: []
+  examples:
+    - before: "这个服务扛不住流量"
+      after: "这个服务承担不了流量"
+  note: "比喻用法，用「承担」或「处理」"
+
+# Colloquial verbs
+
+- source: "搞"
+  category: "口语动词"
+  action: "replace"
+  replacements:
+    - target: "做"
+      context: "泛指做事时"
+    - target: "处理"
+      context: "指处理问题时"
+    - target: "实现"
+      context: "指实现功能时"
+  false_positives: []
+  examples:
+    - before: "搞一下这个功能"
+      after: "实现一下这个功能"
+  note: "口语动词，必须根据语境替换"
+
+- source: "弄"
+  category: "口语动词"
+  action: "replace"
+  replacements:
+    - target: "做"
+      context: "泛指做事时"
+    - target: "处理"
+      context: "指处理问题时"
+  false_positives: []
+  examples:
+    - before: "弄好这个问题"
+      after: "处理好这个问题"
+  note: "口语动词，用「做」或「处理」"
+
+- source: "整"
+  category: "口语动词"
+  action: "replace"
+  replacements:
+    - target: "做"
+      context: "泛指做事时"
+    - target: "处理"
+      context: "指处理问题时"
+  false_positives: ["整个", "整体", "完整", "整合", "调整"]
+  examples:
+    - before: "整一下这个配置"
+      after: "修改一下这个配置"
+  note: "口语动词，但「整个」「整体」「完整」等是正常用法"
+
+- source: "跑"
+  category: "口语动词"
+  action: "context_dependent"
+  replacements:
+    - target: "执行"
+      context: "「跑一次/跑任务」指执行时"
+    - target: "启动"
+      context: "「跑起来」指启动时"
+    - target: "验证通过"
+      context: "「跑通」指验证通过时"
+    - target: "运行"
+      context: "「跑在服务上」指运行时"
+  false_positives: ["跑步"]
+  examples:
+    - before: "跑一次任务"
+      after: "执行一次任务"
+    - before: "跑通这个流程"
+      after: "验证通过这个流程"
+  note: "口语动词，根据语境替换；「跑步」等正常用法保留"
+
+- source: "走"
+  category: "口语动词"
+  action: "context_dependent"
+  replacements:
+    - target: "执行"
+      context: "「走流程」指执行流程时"
+    - target: "遍历"
+      context: "「走一遍」指遍历时"
+    - target: "传输"
+      context: "「走哪条路」指传输路径时"
+  false_positives: []
+  examples:
+    - before: "走一遍这个流程"
+      after: "遍历这个流程"
+    - before: "走哪条路"
+      after: "传输路径是什么"
+  note: "口语动词，根据语境替换"
+
+- source: "派活"
+  category: "口语动词"
+  action: "replace"
+  replacements:
+    - target: "分配任务"
+      context: "指分配工作时"
+  false_positives: []
+  examples:
+    - before: "给下属派活"
+      after: "给下属分配任务"
+  note: "口语表达，用「分配任务」"
+
+- source: "切活"
+  category: "口语动词"
+  action: "replace"
+  replacements:
+    - target: "拆分任务"
+      context: "指拆分工作时"
+  false_positives: []
+  examples:
+    - before: "把任务切活"
+      after: "把任务拆分"
+  note: "口语表达，用「拆分任务」"
+
+- source: "干活"
+  category: "口语动词"
+  action: "replace"
+  replacements:
+    - target: "执行任务"
+      context: "指执行工作时"
+    - target: "工作"
+      context: "泛指工作时"
+  false_positives: []
+  examples:
+    - before: "agent 开始干活"
+      after: "agent 开始执行任务"
+  note: "口语表达，用「执行任务」或「工作」"
+
+# Directional verbs and complements
+
+- source: "注进"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "注入"
+      context: "指注入依赖/数据时"
+  false_positives: []
+  examples:
+    - before: "注进模型"
+      after: "注入模型"
+  note: "口语补语，用「注入」"
+
+- source: "插进"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "插入"
+      context: "指插入内容时"
+    - target: "写入"
+      context: "指写入文档/配置时"
+  false_positives: []
+  examples:
+    - before: "插进说明书"
+      after: "写入说明书"
+  note: "口语补语，用「插入」或「写入」"
+
+- source: "塞进"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "放入"
+      context: "指放入容器时"
+    - target: "写入"
+      context: "指写入数据时"
+  false_positives: []
+  examples:
+    - before: "塞进配置文件"
+      after: "写入配置文件"
+  note: "口语补语，用「放入」或「写入」"
+
+- source: "推过来"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "推送"
+      context: "指推送数据/消息时"
+  false_positives: []
+  examples:
+    - before: "把事件推过来"
+      after: "把事件推送过来"
+  note: "口语补语，用「推送」"
+
+- source: "绕不过去"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "无法绕过"
+      context: "指无法绕过时"
+  false_positives: []
+  examples:
+    - before: "这个环节绕不过去"
+      after: "这个环节无法绕过"
+  note: "口语表达，用「无法绕过」"
+
+- source: "传上来"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "传入"
+      context: "指传入参数/数据时"
+  false_positives: []
+  examples:
+    - before: "把参数传上来"
+      after: "把参数传入"
+  note: "口语补语，用「传入」"
+
+- source: "逼出来"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "催生"
+      context: "指催生某结果时"
+  false_positives: []
+  examples:
+    - before: "事故逼出来的设计"
+      after: "事故催生的设计"
+  note: "口语补语，用「催生」"
+
+- source: "拦下来"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "拦截"
+      context: "指拦截请求/事件时"
+  false_positives: []
+  examples:
+    - before: "把请求拦下来"
+      after: "拦截请求"
+  note: "口语补语，用「拦截」"
+
+- source: "拼出来"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "拼接而成"
+      context: "指拼接生成时"
+  false_positives: []
+  examples:
+    - before: "由多个模板拼出来"
+      after: "由多个模板拼接而成"
+  note: "口语补语，用「拼接而成」"
+
+- source: "取回来"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "取回"
+      context: "指取回数据/状态时"
+  false_positives: []
+  examples:
+    - before: "把上下文取回来"
+      after: "把上下文取回"
+  note: "口语补语，用「取回」"
+
+- source: "建出来"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "创建后"
+      context: "指创建完成后时"
+  false_positives: []
+  examples:
+    - before: "建出来就自动开始"
+      after: "创建后自动开始"
+  note: "口语补语，用「创建后」"
+
+- source: "跑去"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "转而"
+      context: "「跑去生成/跑去做」指转而做某事时"
+  false_positives: []
+  examples:
+    - before: "跑去生成追问建议"
+      after: "转而生成追问建议"
+  note: "口语表达，用「转而」"
+
+- source: "写不回去"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "无法回写"
+      context: "指无法写回时"
+  false_positives: []
+  examples:
+    - before: "状态写不回去"
+      after: "状态无法回写"
+  note: "口语表达，用「无法回写」"
+
+- source: "停在"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "停留在"
+      context: "指停留在某状态时"
+  false_positives: []
+  examples:
+    - before: "停在中间状态"
+      after: "停留在中间状态"
+  note: "口语表达，用「停留在」"
+
+- source: "当库用"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "作为库引入"
+      context: "指作为 library 引入时"
+  false_positives: []
+  examples:
+    - before: "把这个包当库用"
+      after: "把这个包作为库引入"
+  note: "口语表达，用「作为库引入」"
+
+- source: "动 IDL"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "修改 IDL"
+      context: "指修改接口定义时"
+  false_positives: []
+  examples:
+    - before: "需要动 IDL"
+      after: "需要修改 IDL"
+  note: "口语表达，用「修改 IDL」"
+
+- source: "点一遍"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "逐一操作"
+      context: "指逐个点击/操作时"
+  false_positives: []
+  examples:
+    - before: "把按钮点一遍"
+      after: "把按钮逐一操作"
+  note: "口语表达，用「逐一操作」"
+
+- source: "不碰"
+  category: "趋向动词"
+  action: "replace"
+  replacements:
+    - target: "不处理"
+      context: "指不处理某部分时"
+    - target: "不涉及"
+      context: "指不涉及某范围时"
+  false_positives: []
+  examples:
+    - before: "这部分不碰"
+      after: "这部分不处理"
+  note: "口语表达，用「不处理」或「不涉及」"
+
+# Adverbs, hedges, and intensifiers
+
+- source: "真的"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "实际"
+      context: "指实际情况时"
+    - target: "确实"
+      context: "指确认事实时"
+    - target: ""
+      context: "作强调语气时直接删除"
+  false_positives: []
+  examples:
+    - before: "真的是这样"
+      after: "确实是这样"
+  note: "口语副词，根据语境替换或删除"
+
+- source: "压根"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "根本"
+      context: "指完全/从来时"
+    - target: "完全"
+      context: "指完全不时"
+  false_positives: []
+  examples:
+    - before: "压根没考虑"
+      after: "根本没考虑"
+  note: "口语副词，用「根本」或「完全」"
+
+- source: "死活"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "无论如何"
+      context: "指无论如何时"
+    - target: "始终"
+      context: "指始终不时"
+  false_positives: []
+  examples:
+    - before: "死活跑不通"
+      after: "始终跑不通"
+  note: "口语副词，用「无论如何」或「始终」"
+
+- source: "非得"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "必须"
+      context: "指必须时"
+    - target: "不得不"
+      context: "指不得不时"
+  false_positives: []
+  examples:
+    - before: "非得这样做"
+      after: "必须这样做"
+  note: "口语副词，用「必须」或「不得不」"
+
+- source: "干脆"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "直接"
+      context: "指直接做某事时"
+  false_positives: []
+  examples:
+    - before: "干脆删掉"
+      after: "直接删掉"
+  note: "口语副词，用「直接」"
+
+- source: "索性"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "直接"
+      context: "指直接做某事时"
+  false_positives: []
+  examples:
+    - before: "索性重写"
+      after: "直接重写"
+  note: "口语副词，用「直接」"
+
+- source: "反正"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "总之"
+      context: "指总结时"
+    - target: "无论如何"
+      context: "指无论如何时"
+    - target: ""
+      context: "作语气词时直接删除"
+  false_positives: []
+  examples:
+    - before: "反正都要改"
+      after: "总之都要改"
+  note: "口语副词，根据语境替换或删除"
+
+- source: "居然"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不表达惊讶，直接删除"
+  false_positives: []
+  examples:
+    - before: "居然成功了"
+      after: "成功了"
+  note: "表达惊讶的语气词，技术文档直接删除"
+
+- source: "竟然"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不表达惊讶，直接删除"
+  false_positives: []
+  examples:
+    - before: "竟然失败了"
+      after: "失败了"
+  note: "表达惊讶的语气词，技术文档直接删除"
+
+- source: "幸亏"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不表达庆幸，直接删除"
+  false_positives: []
+  examples:
+    - before: "幸亏有备份"
+      after: "有备份"
+  note: "表达庆幸的语气词，技术文档直接删除"
+
+- source: "多亏"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不表达庆幸，直接删除"
+  false_positives: []
+  examples:
+    - before: "多亏了监控"
+      after: "监控发挥了作用"
+  note: "表达庆幸的语气词，技术文档直接删除或改写"
+
+- source: "难怪"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不表达恍然大悟，直接删除"
+  false_positives: []
+  examples:
+    - before: "难怪这么慢"
+      after: "因此这么慢"
+  note: "表达恍然大悟的语气词，技术文档删除或改写为因果关系"
+
+- source: "说白了"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "即"
+      context: "指换一种说法时"
+    - target: ""
+      context: "作语气词时直接删除"
+  false_positives: []
+  examples:
+    - before: "说白了就是超时了"
+      after: "即超时了"
+  note: "口语表达，用「即」或直接删除"
+
+- source: "换句话讲"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "即"
+      context: "指换一种说法时"
+    - target: ""
+      context: "作语气词时直接删除"
+  false_positives: []
+  examples:
+    - before: "换句话讲，就是失败了"
+      after: "即失败了"
+  note: "口语表达，用「即」或直接删除"
+
+- source: "也就是说"
+  category: "口语副词"
+  action: "replace"
+  replacements:
+    - target: "即"
+      context: "指换一种说法时"
+    - target: ""
+      context: "作语气词时直接删除"
+  false_positives: []
+  examples:
+    - before: "也就是说，需要重试"
+      after: "即需要重试"
+  note: "口语表达，用「即」或直接删除"
+
+- source: "其实"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不需要转折语气，直接删除"
+  false_positives: []
+  examples:
+    - before: "其实很简单"
+      after: "很简单"
+  note: "口语转折词，技术文档直接删除"
+
+- source: "事实上"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不需要强调「事实」，直接删除"
+  false_positives: []
+  examples:
+    - before: "事实上不是这样"
+      after: "不是这样"
+  note: "口语强调词，技术文档直接删除"
+
+- source: "实际上"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "除非真的在对比「理论 vs 实际」，否则直接删除"
+  false_positives: []
+  examples:
+    - before: "实际上有问题"
+      after: "有问题"
+  note: "口语强调词，除非真的在对比否则删除"
+
+- source: "毕竟"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不需要让步语气，直接删除"
+  false_positives: []
+  examples:
+    - before: "毕竟是新系统"
+      after: "是新系统"
+  note: "口语让步词，技术文档直接删除"
+
+- source: "当然"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不需要「理所当然」的语气，直接删除"
+  false_positives: []
+  examples:
+    - before: "当然要考虑"
+      after: "需要考虑"
+  note: "口语强调词，技术文档直接删除"
+
+- source: "显然"
+  category: "口语副词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "技术文档不需要「显而易见」的语气，直接删除"
+  false_positives: []
+  examples:
+    - before: "显然有问题"
+      after: "有问题"
+  note: "口语强调词，技术文档直接删除"
+
+- source: "大概"
+  category: "弱化语气"
+  action: "context_dependent"
+  replacements:
+    - target: "约"
+      context: "指估算值时"
+    - target: ""
+      context: "作语气词时直接删除"
+  false_positives: []
+  examples:
+    - before: "大概需要 5 秒"
+      after: "约需 5 秒"
+  note: "模糊弱化词，估算值用「约」，否则删除"
+
+- source: "差不多"
+  category: "弱化语气"
+  action: "replace"
+  replacements:
+    - target: "约"
+      context: "指估算值时"
+    - target: "接近"
+      context: "指接近某值时"
+  false_positives: []
+  examples:
+    - before: "差不多 5 秒"
+      after: "约 5 秒"
+  note: "模糊弱化词，用「约」或「接近」"
+
+- source: "估计"
+  category: "弱化语气"
+  action: "replace"
+  replacements:
+    - target: "估算"
+      context: "指估算值时"
+    - target: "约"
+      context: "指大约时"
+  false_positives: []
+  examples:
+    - before: "估计要 5 秒"
+      after: "估算需 5 秒"
+  note: "模糊弱化词，用「估算」或「约」"
+
+- source: "绝对"
+  category: "强化语气"
+  action: "replace"
+  replacements:
+    - target: "必须"
+      context: "指必须时"
+    - target: "应当"
+      context: "指应当时"
+  false_positives: ["绝对路径", "绝对值"]
+  examples:
+    - before: "绝对不能这样"
+      after: "不能这样"
+  note: "过度强化词，技术文档用「必须」「应当」或直接删除"
+
+- source: "肯定"
+  category: "强化语气"
+  action: "replace"
+  replacements:
+    - target: "必须"
+      context: "指必须时"
+    - target: "一定"
+      context: "指确定时"
+  false_positives: []
+  examples:
+    - before: "肯定会失败"
+      after: "会失败"
+  note: "过度强化词，技术文档删除或用「必须」"
+
+# Modal particles
+
+- source: "吧"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾或句中作语气助词时直接删除"
+  false_positives: ["酒吧", "吧台", "吧主", "贴吧"]
+  examples:
+    - before: "这就是原因吧"
+      after: "这就是原因"
+  note: "语气助词，必须排除实词（酒吧等）"
+
+- source: "呢"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾或句中作语气助词时直接删除"
+  false_positives: ["呢喃", "呢绒"]
+  examples:
+    - before: "为什么呢"
+      after: "为什么"
+  note: "语气助词，必须排除实词（呢喃等）"
+
+- source: "嘛"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾或句中作语气助词时直接删除"
+  false_positives: ["喇嘛", "嘛呢"]
+  examples:
+    - before: "这个很简单嘛"
+      after: "这个很简单"
+  note: "语气助词，必须排除实词"
+
+- source: "呗"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾作语气助词时直接删除"
+  false_positives: []
+  examples:
+    - before: "那就这样呗"
+      after: "那就这样"
+  note: "语气助词，直接删除"
+
+- source: "啊"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾或句中作语气助词时直接删除"
+  false_positives: ["啊哈", "啊哦"]
+  examples:
+    - before: "注意啊"
+      after: "注意"
+  note: "语气助词，直接删除"
+
+- source: "呀"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾或句中作语气助词时直接删除"
+  false_positives: []
+  examples:
+    - before: "好呀"
+      after: "好"
+  note: "语气助词，直接删除"
+
+- source: "哦"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾作语气助词时直接删除"
+  false_positives: []
+  examples:
+    - before: "明白了哦"
+      after: "明白了"
+  note: "语气助词，直接删除"
+
+- source: "哈"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾作语气助词时直接删除"
+  false_positives: ["哈哈"]
+  examples:
+    - before: "谢谢哈"
+      after: "谢谢"
+  note: "语气助词，直接删除"
+
+- source: "啦"
+  category: "语气助词"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾作语气助词时直接删除"
+  false_positives: []
+  examples:
+    - before: "开始啦"
+      after: "开始"
+  note: "语气助词，直接删除"
+
+# Rhetorical questions and prompts
+
+- source: "对吧"
+  category: "口语反问"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾确认语气，直接删除"
+  false_positives: []
+  examples:
+    - before: "是这样对吧"
+      after: "是这样"
+  note: "口语确认语气，技术文档直接删除"
+
+- source: "是吧"
+  category: "口语反问"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾确认语气，直接删除"
+  false_positives: []
+  examples:
+    - before: "没问题是吧"
+      after: "没问题"
+  note: "口语确认语气，技术文档直接删除"
+
+- source: "你懂的"
+  category: "口语反问"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "口语暗示，直接删除"
+  false_positives: []
+  examples:
+    - before: "你懂的，这里有坑"
+      after: "这里有问题"
+  note: "口语暗示，技术文档直接删除并说清楚"
+
+- source: "有没有"
+  category: "口语反问"
+  action: "replace"
+  replacements:
+    - target: "是否存在"
+      context: "指检查是否存在时"
+    - target: "是否"
+      context: "指是否发生时"
+  false_positives: []
+  examples:
+    - before: "有没有这个字段"
+      after: "是否存在这个字段"
+  note: "口语反问，改成陈述式"
+
+- source: "是不是"
+  category: "口语反问"
+  action: "replace"
+  replacements:
+    - target: "是否"
+      context: "指判断是否时"
+  false_positives: []
+  examples:
+    - before: "是不是正确"
+      after: "是否正确"
+  note: "口语反问，改成「是否」"
+
+- source: "对不对"
+  category: "口语反问"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "句尾确认语气，直接删除"
+  false_positives: []
+  examples:
+    - before: "这样对不对"
+      after: "这样是否正确"
+  note: "口语确认语气，改成陈述式或删除"
+
+- source: "你看"
+  category: "口语反问"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "口语引导，直接删除"
+  false_positives: []
+  examples:
+    - before: "你看这个例子"
+      after: "这个例子"
+  note: "口语引导词，技术文档直接删除"
+
+- source: "试想一下"
+  category: "口语反问"
+  action: "delete"
+  replacements:
+    - target: ""
+      context: "口语引导想象，直接删除"
+  false_positives: []
+  examples:
+    - before: "试想一下，如果失败了"
+      after: "如果失败了"
+  note: "口语引导词，技术文档直接删除"
+
+# Heading patterns
+
+- source: "不是 X，而是 Y"
+  category: "宣判式标题"
+  action: "replace"
+  replacements:
+    - target: "Y"
+      context: "标题中直接说结论，不用「不是 X 而是 Y」的对比句式"
+  false_positives: []
+  examples:
+    - before: "难的不是跑一次，是跑得一样"
+      after: "执行一致性是核心难点"
+    - before: "@ 是执行触发器，不是通知"
+      after: "@ 是执行触发器"
+  note: "标题不用宣判式和金句，直接说结论；正文中的解释性对比可保留"
+
+- source: "X 是怎么回事"
+  category: "口语标题"
+  action: "replace"
+  replacements:
+    - target: "X 说明"
+      context: "标题中用陈述式"
+  false_positives: []
+  examples:
+    - before: "平台是怎么回事"
+      after: "平台说明"
+  note: "口语标题，改成陈述式"
+
+- source: "这一轮大概怎么走"
+  category: "口语标题"
+  action: "replace"
+  replacements:
+    - target: "本轮执行步骤"
+      context: "标题中用陈述式"
+  false_positives: []
+  examples:
+    - before: "这一轮大概怎么走"
+      after: "本轮执行步骤"
+  note: "口语标题，改成陈述式"
+
+- source: "X 怎么进到 Y 手里"
+  category: "口语标题"
+  action: "replace"
+  replacements:
+    - target: "X 如何注入 Y"
+      context: "标题中用正式表达"
+  false_positives: []
+  examples:
+    - before: "工具怎么进到模型手里"
+      after: "工具如何注入模型"
+  note: "口语标题，「手里」改成正式表达"
+
+- source: "四个口"
+  category: "口语标题"
+  action: "replace"
+  replacements:
+    - target: "四个接口"
+      context: "标题中用正式术语"
+  false_positives: []
+  examples:
+    - before: "四个口"
+      after: "四个接口"
+  note: "口语缩写，用完整术语"
+
+- source: "X 手上有什么"
+  category: "口语标题"
+  action: "replace"
+  replacements:
+    - target: "X 的工具面"
+      context: "标题中用正式表达"
+  false_positives: []
+  examples:
+    - before: "agent 手上有什么工具"
+      after: "agent 的工具面"
+  note: "口语标题，「手上」改成正式表达"
+
+# Other colloquialisms
+
+- source: "够不着"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "未达"
+      context: "指未达到某条件时"
+    - target: "无法访问"
+      context: "指无法访问时"
+  false_positives: []
+  examples:
+    - before: "权限够不着"
+      after: "权限未达"
+  note: "口语表达，用「未达」或「无法访问」"
+
+- source: "坏入参"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "无效参数"
+      context: "指参数无效时"
+  false_positives: []
+  examples:
+    - before: "坏入参导致崩溃"
+      after: "无效参数导致崩溃"
+  note: "口语表达，用「无效参数」"
+
+- source: "崩掉"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "崩溃"
+      context: "指系统崩溃时"
+  false_positives: []
+  examples:
+    - before: "服务崩掉了"
+      after: "服务崩溃了"
+  note: "口语补语，用「崩溃」"
+
+- source: "拿不准"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "不确定"
+      context: "指不确定时"
+  false_positives: []
+  examples:
+    - before: "拿不准这个值"
+      after: "不确定这个值"
+  note: "口语表达，用「不确定」"
+
+- source: "坏行为"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "不当行为"
+      context: "指不当行为时"
+    - target: "异常行为"
+      context: "指异常行为时"
+  false_positives: []
+  examples:
+    - before: "防止坏行为"
+      after: "防止不当行为"
+  note: "口语表达，用「不当行为」或「异常行为」"
+
+- source: "卡住"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "阻塞"
+      context: "指流程阻塞时"
+  false_positives: []
+  examples:
+    - before: "流程卡住了"
+      after: "流程阻塞了"
+  note: "口语表达，用「阻塞」"
+
+- source: "卡死"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "死锁"
+      context: "指死锁时"
+    - target: "永久阻塞"
+      context: "指永久阻塞时"
+  false_positives: []
+  examples:
+    - before: "线程卡死了"
+      after: "线程死锁了"
+  note: "口语表达，用「死锁」或「永久阻塞」"
+
+- source: "挂住"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "阻塞"
+      context: "指进程/线程阻塞时"
+    - target: "挂起"
+      context: "指挂起时（suspend 的标准译法）"
+  false_positives: []
+  examples:
+    - before: "进程挂住了"
+      after: "进程阻塞了"
+  note: "口语表达，根据语境用「阻塞」或「挂起」"
+
+- source: "顺带"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "额外"
+      context: "指额外做某事时"
+    - target: "同时"
+      context: "指同时做某事时"
+  false_positives: []
+  examples:
+    - before: "顺带处理一下"
+      after: "额外处理一下"
+  note: "口语表达，用「额外」或「同时」"
+
+- source: "交付不出去"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "无法交付"
+      context: "指无法交付时"
+  false_positives: []
+  examples:
+    - before: "产物交付不出去"
+      after: "产物无法交付"
+  note: "口语补语，用「无法交付」"
+
+- source: "等着"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "排队中"
+      context: "指排队等待时"
+    - target: "等待"
+      context: "指等待时"
+  false_positives: []
+  examples:
+    - before: "任务等着执行"
+      after: "任务排队中"
+  note: "口语表达，用「排队中」或「等待」"
+
+- source: "去调"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "调用"
+      context: "指调用接口/函数时"
+  false_positives: []
+  examples:
+    - before: "去调这个接口"
+      after: "调用这个接口"
+  note: "口语表达，用「调用」"
+
+- source: "眼里"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "对…而言"
+      context: "指从某视角看时"
+  false_positives: []
+  examples:
+    - before: "在模型眼里"
+      after: "对模型而言"
+  note: "比喻用法，用「对…而言」"
+
+- source: "手上"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "有"
+      context: "指拥有时"
+    - target: "持有"
+      context: "指持有时"
+  false_positives: []
+  examples:
+    - before: "agent 手上有什么工具"
+      after: "agent 有什么工具"
+  note: "比喻用法，用「有」或「持有」"
+
+- source: "手里"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "有"
+      context: "指拥有时"
+    - target: "持有"
+      context: "指持有时"
+  false_positives: []
+  examples:
+    - before: "模型手里的工具"
+      after: "模型持有的工具"
+  note: "比喻用法，用「有」或「持有」"
+
+- source: "这个人这辈子不跑了"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "该 subscriber 永久跳过"
+      context: "指永久跳过某订阅者时"
+  false_positives: []
+  examples:
+    - before: "这个人这辈子不跑了"
+      after: "该 subscriber 永久跳过"
+  note: "口语夸张表达，必须改成正式描述"
+
+- source: "补偿器"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "补偿扫描"
+      context: "指补偿机制时"
+  false_positives: ["PID 补偿器", "前馈补偿器"]
+  examples:
+    - before: "启动补偿器"
+      after: "启动补偿扫描"
+  note: "非标准术语，控制理论中的「补偿器」是标准术语需保留"
+
+- source: "判死狗"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "超时检测"
+      context: "指检测超时/无响应时"
+  false_positives: []
+  examples:
+    - before: "判死狗机制"
+      after: "超时检测机制"
+  note: "watchdog 的非标准译法（看门狗→判死狗），用「超时检测」"
+
+- source: "判死"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "超时判定"
+      context: "指判定超时时"
+    - target: "超时门槛"
+      context: "指超时阈值时"
+  false_positives: []
+  examples:
+    - before: "判死时间"
+      after: "超时判定时间"
+  note: "口语表达，用「超时判定」或「超时门槛」"
+
+- source: "脏气泡"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "无效气泡"
+      context: "指无效/错误的消息气泡时"
+    - target: "异常气泡"
+      context: "指异常的消息气泡时"
+  false_positives: []
+  examples:
+    - before: "防止脏气泡"
+      after: "防止无效气泡"
+  note: "口语表达，用「无效气泡」或「异常气泡」"
+
+- source: "闸门"
+  category: "其他口语"
+  action: "replace"
+  replacements:
+    - target: "准入"
+      context: "指准入控制时"
+    - target: "门禁"
+      context: "指灰度门禁时（标准术语，可保留）"
+  false_positives: ["灰度门禁", "发布门禁"]
+  examples:
+    - before: "排队闸门"
+      after: "排队准入"
+  note: "比喻用法，「灰度门禁」「发布门禁」是标准术语可保留"
