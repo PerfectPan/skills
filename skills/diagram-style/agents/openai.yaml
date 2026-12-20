@@ -2,5 +2,3 @@ interface:
   display_name: "Technical Diagrams"
   short_description: "Choose a style and palette, draw, and check technical diagrams"
   default_prompt: "Use $diagram-style to confirm the content, layout, style, and palette of this technical diagram, then generate and verify it."
-policy:
-  allow_implicit_invocation: false

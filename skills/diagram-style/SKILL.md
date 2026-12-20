@@ -1,12 +1,11 @@
 ---
 name: diagram-style
-description: Design, edit or verify technical diagrams with independent style and palette choices. Use only when explicitly invoked.
-disable-model-invocation: true
+description: Create, edit or review a technical illustration, visual architecture diagram or diagram prompt when requested, including style and palette choices. Skip ordinary explanations, general images and simple Mermaid or ASCII diagrams.
 ---
 
 # Technical diagrams
 
-Use when the user names `diagram-style` or 技术配图. Choose the requested operation.
+A request for technical artwork or a named diagram style is enough. For example, “给这篇技术文章配一张架构图” and “用 Graphite 画一下” both qualify. For a plain explanation or a text diagram, answer in the requested format. Choose the operation below.
 
 - **Explore** — Show styles or [palettes](references/palettes.md). Confirm sample content and count before generating examples.
 - **Prompt only** — Return the assembled [prompt](references/prompt-structure.md) without generating an image.

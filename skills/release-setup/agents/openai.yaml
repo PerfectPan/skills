@@ -1,0 +1,5 @@
+interface:
+  display_name: "Release Setup"
+  short_description: "Set up or audit Changesets and npm publishing"
+policy:
+  allow_implicit_invocation: false
