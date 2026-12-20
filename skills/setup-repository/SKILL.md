@@ -1,11 +1,12 @@
 ---
 name: setup-repository
-description: Audit GitHub merge settings, default-branch protection and private-repository CI. Report drift without applying changes.
+description: Audit GitHub merge settings, default-branch protection and private-repository CI. Report drift without applying changes. Use only when explicitly invoked.
+disable-model-invocation: true
 ---
 
 # Repository setup audit
 
-Stay read-only. Use existing access. Leave settings, credentials, tools, workflows and deployment untouched.
+Use only when the user names `setup-repository`. Stay read-only. Use existing access. Leave settings, credentials, tools, workflows and deployment untouched.
 
 1. Verify the exact repository, visibility and default branch with GitHub. Use a supplied policy or the owner's local `~/.agents/repo-settings-policy.json`. If neither applies, report evidence without assuming defaults.
 2. Inspect workflows and successful PR checks. Set exact required job contexts and CI paths in a temporary policy. Check matrix, reusable, conditional and external jobs. Leave unresolved fields `null`.

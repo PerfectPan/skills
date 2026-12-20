@@ -2,3 +2,5 @@ interface:
   display_name: "Repository Setup Audit"
   short_description: "Audit GitHub settings and CI without making changes"
   default_prompt: "Use $setup-repository to check this repository against the selected policy and report drift and unknowns."
+policy:
+  allow_implicit_invocation: false

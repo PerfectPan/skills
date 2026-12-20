@@ -1,11 +1,12 @@
 ---
 name: release-setup
-description: Set up, migrate or audit npm releases using Changesets, a draft version PR and Trusted Publishing.
+description: Set up, migrate or audit npm releases using Changesets, a draft version PR and Trusted Publishing. Use only when explicitly invoked.
+disable-model-invocation: true
 ---
 
 # Changesets releases
 
-Read the target's contribution rules, the [pnpm template runbook](https://github.com/PerfectPan/project-template-pnpm/blob/main/docs/development/release.md) and the [shared workflow runbook](https://github.com/PerfectPan/gh-repo-checks/blob/v1/docs/npm-release.md). Respect the requested scope. Audits are read-only. Repository settings, npm configuration, merges and publication each require authorization.
+Use only when the user names `release-setup`. Read the target's contribution rules, the [pnpm template runbook](https://github.com/PerfectPan/project-template-pnpm/blob/main/docs/development/release.md) and the [shared workflow runbook](https://github.com/PerfectPan/gh-repo-checks/blob/v1/docs/npm-release.md). Respect the requested scope. Audits are read-only. Repository settings, npm configuration, merges and publication each require authorization.
 
 ## Map the current flow
 
