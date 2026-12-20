@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chinese Technical Design Docs"
+  short_description: "Draft, revise, or review technical designs in Chinese"
+  default_prompt: "Use $technical-design-docs to draft or review this technical design in Chinese."
+policy:
+  allow_implicit_invocation: false
