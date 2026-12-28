@@ -11,7 +11,7 @@ Agent skills shared across PerfectPan repositories. Each skill lives in `skills/
 | [herdr-dispatch](skills/herdr-dispatch/SKILL.md) | Supervise visible Herdr workers and verify their results. |
 | [github-backlog](skills/github-backlog/SKILL.md) | Reconcile issues with a GitHub project for the configured owner. |
 | [setup-repository](skills/setup-repository/SKILL.md) | Audit GitHub repository settings against the owner's policy. Explicit use only. |
-| [sync-dotfiles](skills/sync-dotfiles/SKILL.md) | Reconcile a chezmoi checkout with the current machine. |
+| [sync-dotfiles](skills/sync-dotfiles/SKILL.md) | Reconcile a chezmoi checkout and its installed software with the current machine. |
 
 Install one skill with the [Skills CLI](https://github.com/vercel-labs/skills):
 
