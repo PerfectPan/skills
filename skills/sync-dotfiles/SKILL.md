@@ -1,6 +1,6 @@
 ---
 name: sync-dotfiles
-description: Apply a chezmoi checkout, collect local changes, reconcile machines or audit installed agent skills. Use for dotfiles sync and ownership decisions.
+description: Apply a chezmoi checkout, collect local changes, reconcile machines or installed software, or audit installed agent skills. Use for dotfiles sync, software channels and ownership decisions.
 ---
 
 # Sync dotfiles
@@ -30,3 +30,7 @@ chezmoi state delete --bucket=entryState --key="<absolute target path>"
 Force a single reviewed target only with explicit overwrite approval. For a full sync, run `chezmoi apply --keep-going` (add `--no-tty` unattended). Exact archive externals can reset local edits. Use `--exclude externals` only during inspection.
 
 Check the exit status even if later hooks ran. Resolve failures, rerun and verify rendered files, links and the remaining diff. Report changes to Git and to the machine separately.
+
+## Installed software
+
+Apply writes `~/Brewfile` and runs the bootstrap script, and leaves the remaining entries to `brew bundle`. When the task installs or updates software, brings a machine's tools in line with the Brewfile, audits which installed tools to keep or remove, or moves a tool between Homebrew, cargo and its own installer, follow [software channels](references/software.md).
