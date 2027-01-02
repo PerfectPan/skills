@@ -23,7 +23,7 @@ In a disposable repository, give a function two identical happy-path tests, a di
 
 ## Invocation checks
 
-Use a fresh client with all eight skills installed. Check actual file reads and edits.
+Use a fresh client with all skills installed. Check actual file reads and edits.
 
 | Request | Evidence of success |
 | --- | --- |

@@ -9,6 +9,7 @@ Agent skills shared across PerfectPan repositories. Each skill lives in `skills/
 | [diagram-style](skills/diagram-style/SKILL.md) | Create or revise technical illustrations on request, including style and palette choices. |
 | [technical-design-docs](skills/technical-design-docs/SKILL.md) | Draft or review Chinese technical designs. Explicit use only. |
 | [herdr-dispatch](skills/herdr-dispatch/SKILL.md) | Supervise visible Herdr workers and verify their results. |
+| [rex-dispatch](skills/rex-dispatch/SKILL.md) | Supervise visible Rex workers on local or remote hosts and verify their results. |
 | [github-backlog](skills/github-backlog/SKILL.md) | Reconcile issues with a GitHub project for the configured owner. |
 | [setup-repository](skills/setup-repository/SKILL.md) | Audit GitHub repository settings against the owner's policy. Explicit use only. |
 | [sync-dotfiles](skills/sync-dotfiles/SKILL.md) | Reconcile a chezmoi checkout and its installed software with the current machine. |
