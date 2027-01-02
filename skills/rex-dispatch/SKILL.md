@@ -7,7 +7,7 @@ description: Supervise visible Rex panes for delegated work, parallel agents or 
 
 Inside Rex (`REX_BLOCK` is set), use this as the default workflow for delegated work, parallel agents, or cross-model review; the user does not need to name Rex or a panel. Outside Rex, use explicit `-s`/`-S` targets only when the user asks to work on a Rex host; otherwise work normally. For a one-off opinion without visible supervision, prefer an authorized subagent.
 
-Load the `rex` skill for CLI details. Check `~/.agents/rex-dispatch.local.md` for private host names, session names and agent launch commands; fall back to `references/local-agents.md` if present. Keep notes outside the replaceable installation.
+Load the `rex` skill for CLI details. Check `~/.agents/rex-dispatch.local.md` for private host names, session names and agent launch commands; if it is missing, copy `references/local-notes.example.md` there and fill it in. Keep notes outside the replaceable installation.
 
 ## Target and connect
 
