@@ -1,11 +1,11 @@
 ---
 name: rex-dispatch
-description: Supervise visible Rex panes for delegated work, parallel agents or cross-model review on local or remote Rex hosts. Use when the user says 走 rex, 拉起 panel, 拉起 agyc, or asks for an agent TUI in the current Rex window. Skip ordinary single-agent tasks or one-off opinions.
+description: Supervise visible Rex panes for delegated work, parallel agents or cross-model review when running inside Rex (REX_BLOCK is set) or targeting a Rex host. Skip ordinary single-agent tasks or one-off opinions.
 ---
 
 # Supervise Rex agents
 
-Outside Rex (`REX_BLOCK` unset), use explicit `-s`/`-S` targets; outside both Rex and a named host, work normally. For a one-off opinion without visible supervision, prefer an authorized subagent.
+Inside Rex (`REX_BLOCK` is set), use this as the default workflow for delegated work, parallel agents, or cross-model review; the user does not need to name Rex or a panel. Outside Rex, use explicit `-s`/`-S` targets only when the user asks to work on a Rex host; otherwise work normally. For a one-off opinion without visible supervision, prefer an authorized subagent.
 
 Load the `rex` skill for CLI details. Check `~/.agents/rex-dispatch.local.md` for private host names, session names and agent launch commands; fall back to `references/local-agents.md` if present. Keep notes outside the replaceable installation.
 
